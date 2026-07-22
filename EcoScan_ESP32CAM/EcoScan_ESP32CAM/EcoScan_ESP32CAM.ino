@@ -16,7 +16,7 @@ const char* password = "hola123123";
 
 // ===== URL DE TU BACKEND =====
 // TODO: Reemplaza "tu-subdominio.com" con tu dominio real
-const char* backendUrl = "https://ecoscan.duckdns.org/api/v1/reciclar";
+const char* backendUrl = "http://10.12.25.157:8000/api/v1/reciclar";
 
 // TODO: Define el ID de tu Tacho (debe coincidir con la BD del backend)
 const int TACHO_ID = 1;
@@ -199,8 +199,7 @@ void clasificarBasura() {
 
   // ===== MANDAR DATO AL BACKEND =====
   if (WiFi.status() == WL_CONNECTED) {
-    WiFiClientSecure client;
-    client.setInsecure(); // Ignora la verificación de SSL para evitar bloqueos
+    WiFiClient client;
     
     HTTPClient http;
     http.begin(client, backendUrl);

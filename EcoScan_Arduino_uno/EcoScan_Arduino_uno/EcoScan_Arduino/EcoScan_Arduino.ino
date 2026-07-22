@@ -103,14 +103,26 @@ void cicloMecanico(String tipo) {
 
 // ===== LOOP =====
 void loop() {
-  // Escuchar lo que manda el ESP32-CAM
+  // 1. Escuchar lo que manda el ESP32-CAM (Automático)
   if (espSerial.available() > 0) {
     etiqueta = espSerial.readStringUntil('\n');
     etiqueta.trim();
 
-    // Si llegó una clasificación válida, activar mecanismo
-    if (etiqueta.length() > 0) {
-      Serial.print("Clasificado: ");
+    if (etiqueta == "plastico" || etiqueta == "vidrio" || etiqueta == "papel") {
+      Serial.print("Clasificado (Camara): ");
+      Serial.println(etiqueta);
+      cicloMecanico(etiqueta);
+      etiqueta = ""; // Limpiar para la próxima lectura
+    }
+  }
+
+  // 2. Escuchar lo que escribes en la computadora (Prueba Manual)
+  if (Serial.available() > 0) {
+    etiqueta = Serial.readStringUntil('\n');
+    etiqueta.trim();
+
+    if (etiqueta == "plastico" || etiqueta == "vidrio" || etiqueta == "papel") {
+      Serial.print("Clasificado (Prueba Manual): ");
       Serial.println(etiqueta);
       cicloMecanico(etiqueta);
       etiqueta = ""; // Limpiar para la próxima lectura
